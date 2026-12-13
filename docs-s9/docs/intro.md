@@ -72,14 +72,14 @@ Ethernet et un adaptateur USB-Ethernet si votre machine n'a pas de port RJ45.
 
 :::warning[À faire avant la première séance]
 Le [chantier 0](/chantiers/chantier-0/avant-la-seance) contient des
-préparatifs à réaliser chez vous, avec une connexion Internet correcte. La
-salle est équipée d'un routeur 4G : si cinq groupes téléchargent un gigaoctet
-d'images Docker en même temps, la séance est perdue.
+préparatifs à réaliser chez vous, avec une connexion Internet correcte. Vingt
+étudiants qui téléchargent un gigaoctet d'images Docker en même temps sur le
+Wi-Fi de l'école, c'est une séance perdue.
 :::
 
 ## Si le site est inaccessible
 
-La salle n'a pas d'accès Internet garanti. Chaque passerelle sert une copie
+L'accès Internet en salle n'est pas garanti. Chaque passerelle sert une copie
 locale de ce support :
 
 ```

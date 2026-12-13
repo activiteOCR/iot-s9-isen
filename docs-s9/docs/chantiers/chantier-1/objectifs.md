@@ -43,7 +43,7 @@ question *ce device est-il vivant ?* autrement qu'en le regardant.
 5. [Faire taire un device](./last-will) — 20 min
 
 :::warning[Les prérequis ne sont pas optionnels]
-L'environnement de compilation pèse 1,6 Go. La salle est desservie par un
-routeur 4G partagé entre cinq groupes. Si vous arrivez sans l'avoir installé,
-vous ne ferez pas le TP — et vous bloquerez les autres.
+L'environnement de compilation pèse 1,6 Go : impossible à récupérer en
+séance. Si vous arrivez sans l'avoir installé, vous ne ferez pas le TP — et
+vous mobiliserez un camarade pour vous dépanner.
 :::

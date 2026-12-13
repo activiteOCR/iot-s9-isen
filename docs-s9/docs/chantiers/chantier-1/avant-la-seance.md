@@ -7,8 +7,8 @@ sidebar_position: 2
 # À faire chez vous
 
 Comptez une heure, avec une connexion correcte. **Ce n'est pas optionnel** :
-l'installation pèse 1,6 Go et la salle partage un routeur 4G entre cinq
-groupes.
+l'installation pèse 1,6 Go. Ce volume ne se télécharge pas en séance, ni sur le
+Wi-Fi de l'école, ni en partage de connexion.
 
 ## 1. Télécharger l'installeur ESP-IDF
 

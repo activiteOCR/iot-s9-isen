@@ -7,9 +7,9 @@ sidebar_position: 2
 # À faire chez vous
 
 Quatre points, une trentaine de minutes, **avec une connexion Internet
-correcte**. La salle est desservie par un routeur 4G partagé entre cinq
-groupes : ce qui se télécharge tranquillement chez vous devient une demi-séance
-perdue en TP.
+correcte**. Ce qui se télécharge tranquillement chez vous devient une
+demi-séance perdue en TP, où vous partagerez le Wi-Fi de l'école — ou votre
+forfait mobile — avec toute la promo.
 
 ## 1. Vérifier vos droits administrateur
 
