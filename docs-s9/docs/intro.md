@@ -42,7 +42,7 @@ la chaîne de supervision : broker central, base de séries temporelles,
 tableaux de bord.
 
 Les **devices** sont quatre ESP32. Ce sont eux que vous provisionnerez,
-supervisererez, mettrez à jour et dépannerez tout au long du cours.
+superviserez, mettrez à jour et dépannerez tout au long du cours.
 
 ## Conventions du support
 

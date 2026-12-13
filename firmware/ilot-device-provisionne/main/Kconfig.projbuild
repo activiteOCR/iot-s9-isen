@@ -1,0 +1,58 @@
+menu "Configuration de l'ilot"
+
+    # Ce qui a DISPARU de ce menu au chantier 2, et c'est le sujet :
+    #
+    #   ILOT_NUMERO, ILOT_WIFI_SSID, ILOT_WIFI_PASSWORD, ILOT_DEVICE_ID,
+    #   ILOT_BROKER_URI
+    #
+    # Tout cela vit maintenant en NVS, ecrit au moment du provisioning.
+    # Le binaire est donc identique sur les cinq ilots et sur tous les
+    # devices : un seul artefact a construire, a signer et a distribuer,
+    # et rien a cacher dedans.
+    #
+    # A faire constater aux etudiants plutot qu'a leur raconter :
+    # `strings build/ilot-device.bin | grep -i ilot-` ne rend plus
+    # aucune cle. Sur le binaire du chantier 1, si.
+
+    config ILOT_ENROLL_URL
+        string "URL du service d'enrolement"
+        default "http://broker.ilot:8081/enroll"
+        help
+            Ce n'est pas un secret : c'est une adresse, et elle ne sert a
+            rien sans un jeton valide. broker.ilot est resolu par le
+            dnsmasq de la passerelle, donc la meme valeur convient aux
+            cinq ilots.
+
+            En HTTP et sans TLS : le reseau est isole et l'objectif
+            pedagogique est le cycle d'enrolement, pas la cryptographie
+            du transport. Bonne question a poser aux etudiants.
+
+    choice ILOT_SOURCE_PROVISIONING
+        prompt "Source de la charge utile de provisioning"
+        default ILOT_SOURCE_CONSOLE
+        help
+            D'ou le device recoit le SSID, la cle et le jeton.
+
+        config ILOT_SOURCE_CONSOLE
+            bool "Console (simulation du tag)"
+            help
+                La commande `provision <ssid> <psk> <jeton>` fabrique la
+                meme charge utile qu'un tag et la fait passer par le meme
+                analyseur. Permet de monter et d'eprouver la totalite du
+                chantier sans materiel NFC.
+
+        config ILOT_SOURCE_ST25DV
+            bool "Tag NFC ST25DV (I2C)"
+            help
+                Le tag signale par sa broche GPO qu'un lecteur vient
+                d'ecrire ; le device relit sa memoire en I2C.
+
+                Pilote pas encore implemente : voir ilot_tag.c.
+    endchoice
+
+    config ILOT_TELEMETRY_PERIOD_S
+        int "Periode de telemetrie (secondes)"
+        range 1 3600
+        default 5
+
+endmenu

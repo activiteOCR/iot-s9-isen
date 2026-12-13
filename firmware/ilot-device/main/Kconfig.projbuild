@@ -1,0 +1,37 @@
+menu "Configuration de l'ilot"
+
+    config ILOT_NUMERO
+        int "Numero d'ilot (1 a 5)"
+        range 1 5
+        default 3
+        help
+            Determine le SSID (ilot-N) et le sous-reseau (192.168.N0.0/24).
+
+    config ILOT_WIFI_SSID
+        string "SSID du point d'acces"
+        default "ilot-3"
+
+    config ILOT_WIFI_PASSWORD
+        string "Cle WPA2"
+        default "iot-s9-ilot-3"
+
+    config ILOT_DEVICE_ID
+        string "Identifiant du device"
+        default "dev01"
+        help
+            Laisser vide pour deriver l'identifiant des trois derniers
+            octets de l'adresse MAC (forme dev-a1b2c3).
+
+    config ILOT_BROKER_URI
+        string "URI du broker MQTT"
+        default "mqtt://broker.ilot:1883"
+        help
+            broker.ilot est resolu par le dnsmasq de la passerelle. Le meme
+            firmware fonctionne donc sur les cinq ilots sans recompilation.
+
+    config ILOT_TELEMETRY_PERIOD_S
+        int "Periode de telemetrie (secondes)"
+        range 1 3600
+        default 5
+
+endmenu

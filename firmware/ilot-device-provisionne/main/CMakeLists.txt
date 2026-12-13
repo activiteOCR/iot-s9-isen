@@ -1,0 +1,26 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "ilot_identite.c"
+        "ilot_ndef.c"
+        "ilot_tag.c"
+        "ilot_enroll.c"
+        "ilot_provisioning.c"
+        "ilot_wifi.c"
+        "ilot_mqtt.c"
+        "ilot_ota.c"
+        "ilot_telemetry.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        nvs_flash
+        esp_wifi
+        esp_netif
+        esp_event
+        mqtt
+        esp_http_client
+        esp_https_ota
+        app_update
+        esp_timer
+        console
+        json
+)

@@ -1,0 +1,15 @@
+# Table de partitions — ESP32-C6-WROOM-1-N8 (8 Mo)
+#
+# Deux emplacements applicatifs de 3 Mo : c'est le schema A/B.
+# Le firmware tourne sur l'un, la mise a jour s'ecrit dans l'autre, et
+# otadata retient lequel demarrer. Sans ce doublement, pas de retour
+# arriere possible — la carte serait definitivement dans l'etat de la
+# derniere image ecrite, fonctionnelle ou non.
+#
+# Name,     Type, SubType, Offset,   Size,     Flags
+nvs,        data, nvs,     0x9000,   0x6000,
+otadata,    data, ota,     0xf000,   0x2000,
+phy_init,   data, phy,     0x11000,  0x1000,
+ota_0,      app,  ota_0,   0x20000,  0x300000,
+ota_1,      app,  ota_1,   0x320000, 0x300000,
+storage,    data, spiffs,  0x620000, 0x1E0000,

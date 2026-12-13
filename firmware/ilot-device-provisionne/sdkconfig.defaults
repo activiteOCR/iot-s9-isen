@@ -1,0 +1,38 @@
+# --- Cible et flash ---------------------------------------------------------
+CONFIG_IDF_TARGET="esp32c6"
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="8MB"
+
+# --- Table de partitions A/B ------------------------------------------------
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# --- Retour arriere ---------------------------------------------------------
+# Sans cette option, une image fraichement installee est consideree valide
+# des le premier demarrage et le bootloader ne reviendra JAMAIS en arriere.
+# C'est elle qui rend le TP possible.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# --- OTA en HTTP simple -----------------------------------------------------
+# Le serveur de firmware de la passerelle est en HTTP sur le port 8080.
+# En production on utiliserait HTTPS avec verification du certificat ; ici
+# le reseau est isole et l'objectif pedagogique est ailleurs.
+CONFIG_ESP_HTTPS_OTA_ALLOW_HTTP=y
+
+# --- Console bidirectionnelle sur le port USB natif -------------------------
+# Indispensable au chantier 2, et le piege est sournois.
+#
+# Par defaut, ESP-IDF place la console sur UART0 — donc sur le connecteur
+# serigraphie UART — et se contente de RECOPIER les journaux vers le port
+# USB natif. Cette recopie est a sens unique : on voit tout, on ne peut
+# rien taper. La commande `provision` serait donc saisie dans le vide,
+# sans message d'erreur, sur le connecteur USB.
+#
+# Avec cette ligne, la console complete passe sur le port USB natif : un
+# seul cable, aucun pilote a installer, et les commandes arrivent.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# --- Confort ----------------------------------------------------------------
+CONFIG_MQTT_TASK_STACK_SIZE=6144
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

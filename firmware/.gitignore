@@ -1,0 +1,10 @@
+# Artefacts de compilation ESP-IDF. Rien de tout cela n'a sa place dans
+# un depot : build/ pese plusieurs centaines de mega-octets et se
+# regenere, et sdkconfig est propre a chaque poste — le versionner
+# ferait que la configuration d'un etudiant ecraserait celle des autres.
+# sdkconfig.defaults, lui, EST versionne : c'est le reglage commun.
+build/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+managed_components/

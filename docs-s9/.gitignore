@@ -1,0 +1,12 @@
+# Artefacts de construction du site. Tout se regenere a partir des
+# sources, et `build/` contient en plus la version ENSEIGNANT quand on
+# compile sans PUBLIC_BUILD=1 — la versionner reviendrait a publier les
+# corriges dans le depot.
+node_modules/
+build/
+.docusaurus/
+.cache-loader/
+
+# Divers
+.DS_Store
+*.log
