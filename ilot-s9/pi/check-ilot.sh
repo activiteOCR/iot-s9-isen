@@ -90,7 +90,9 @@ if command -v vcgencmd >/dev/null 2>&1; then
 fi
 
 # --- Stations associees -------------------------------------------------------
-NB=$(iw dev wlan0 station dump 2>/dev/null | grep -c "^Station" || echo 0)
+# grep -c affiche deja 0 sans correspondance, mais sort en code 1 : un
+# `|| echo 0` ajouterait un second zero et casserait le test arithmetique.
+NB=$(iw dev wlan0 station dump 2>/dev/null | grep -c "^Station") || NB=0
 echo
 echo "Devices"
 if (( NB > 0 )); then
@@ -101,7 +103,7 @@ else
     info "Allumer au moins un ESP32 configure sur ${SSID}"
 fi
 
-BAUX=$(grep -c . /var/lib/misc/dnsmasq.leases 2>/dev/null || echo 0)
+BAUX=$(grep -c . /var/lib/misc/dnsmasq.leases 2>/dev/null) || BAUX=0
 if (( BAUX > 0 )); then
     vert "${BAUX} bail(s) DHCP distribue(s)"
 else

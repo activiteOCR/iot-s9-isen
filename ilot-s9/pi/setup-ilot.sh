@@ -86,10 +86,15 @@ fi
 # Tout est installe ici, tant que l'acces reseau existe encore.
 echo "[1/8] Installation des paquets"
 apt-get update -qq
+# tcpdump n'est pas un confort. Une fois eth0 passe en statique sans
+# passerelle, la Pi n'a plus d'acces aux depots : ce qui n'est pas
+# installe ici ne le sera plus. Et sans lui, impossible de voir ce qui
+# circule reellement sur le fil — le chantier gestion d'incident perd
+# son meilleur instrument, et un diagnostic reseau se fait a l'aveugle.
 apt-get install -y -qq \
     hostapd dnsmasq \
     mosquitto mosquitto-clients \
-    nginx iw >/dev/null
+    nginx iw tcpdump >/dev/null
 systemctl unmask hostapd >/dev/null 2>&1 || true
 
 # --- 2. Reglementation radio --------------------------------------------------
