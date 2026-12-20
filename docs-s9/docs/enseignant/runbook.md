@@ -32,6 +32,46 @@ sudo ./setup-ilot.sh N
 2,4 GHz dans une même salle, tous les devices allumés. À faire en conditions
 réelles avant la première séance.
 
+## Au début de CHAQUE séance : régler l'horloge des passerelles
+
+Première chose à faire, avant d'allumer le moindre device.
+
+```bash
+sudo timedatectl set-ntp false
+sudo timedatectl set-time "AAAA-MM-JJ HH:MM:SS"
+sudo fake-hwclock save
+date
+```
+
+**Pourquoi c'est obligatoire.** Le Raspberry Pi n'a pas d'horloge temps réel,
+et sans route par défaut il ne se resynchronise jamais. Observé en séance : un
+retard de quatre mois, figé sur la dernière synchronisation NTP réelle — et,
+plus grave, une horloge qui **recule** d'une extinction à l'autre.
+
+Un recul fait redevenir valide un jeton périmé. L'expiration est l'un des
+trois refus enseignés au chantier 2 : sur une passerelle dont l'horloge
+recule, cette propriété de sécurité ne tient pas.
+
+:::danger[Avant d'allumer les devices, pas après]
+Un bond d'horloge fait expirer instantanément le keepalive de tous les
+clients MQTT connectés, et le broker les déconnecte en bloc. Régler l'heure
+en cours de séance coupe toute la flotte d'un coup, au pire moment.
+
+Constaté le 20 décembre : la carte s'est fait déconnecter à la seconde près
+où l'heure a été corrigée, et personne ne faisait le lien.
+:::
+
+Sur une passerelle où `fake-hwclock` n'est pas installé — les images
+antérieures à décembre 2026 — la dernière ligne échoue. Déplacez alors
+l'ancrage de systemd à la place, **après** avoir réglé l'heure :
+
+```bash
+sudo touch /var/lib/systemd/timesync/clock
+```
+
+La correction durable est un module RTC DS3231 sur l'I²C de chaque
+passerelle. Trois euros, une pile bouton, et l'étape disparaît.
+
 ## Ce que l'énoncé ne dit pas
 
 **hostapd plutôt que NetworkManager.** Le mode point d'accès de NetworkManager

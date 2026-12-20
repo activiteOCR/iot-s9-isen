@@ -218,19 +218,45 @@ Le diagnostic doit remonter, pas circuler.
 
 ## Étape 5 — Révocation
 
-Le délai mesuré est **indéfini** : la session reste ouverte jusqu'à la
-prochaine déconnexion du device. En séance, c'est le redémarrage manuel qui la
-provoque. Les étudiants doivent repartir avec la formulation juste : révoquer
-ne coupe pas, révoque empêche de **re**-connecter.
+**Mesuré au banc le 20 décembre, sur mosquitto 2.0.21 : onze secondes.** La
+session ouverte est coupée, puis le device enchaîne des tentatives de
+reconnexion toutes les quinze secondes, chacune refusée par `CONNACK (0, 5)`.
 
-**Forcer la déconnexion immédiate.** Avec les outils de la passerelle :
-`systemctl restart mosquitto`. Effet de bord majeur — toutes les sessions de
-l'îlot tombent, tous les devices se reconnectent en même temps, et la
-supervision voit une panne générale là où il y avait un device à exclure.
+```
+...109: Received PUBLISH from dev-038d3c      <- derniere mesure
+...112: Client dev-038d3c disconnected.
+...127: Sending CONNACK to dev-038d3c (0, 5)
+...127: Client dev-038d3c disconnected, not authorised.
+```
 
-La réponse propre existe : le greffon *dynamic security* de mosquitto, qui
-permet de déconnecter un client nommément. Mentionnez-le, c'est hors périmètre
-du cours mais ça montre que le problème a une solution.
+:::warning[Cette page affirmait le contraire jusqu'au 20 décembre]
+J'avais écrit que la session restait ouverte indéfiniment, en raisonnant
+depuis le protocole : MQTT n'exige une vérification des droits qu'à la
+connexion. C'est vrai du protocole, et faux de mosquitto 2.0, qui réévalue
+les clients connectés au rechargement et expulse ceux dont les identifiants
+ont disparu.
+
+Le banc a tranché contre la déduction. C'est précisément la leçon à faire
+passer, et elle vaut mieux que celle que j'avais prévue.
+:::
+
+**Ce que les étudiants doivent emporter** n'est donc pas un chiffre mais une
+méthode : le délai de révocation est une propriété du broker, de sa version et
+de sa configuration — pas du protocole. Une version antérieure de mosquitto
+laissait la session vivre ; un autre broker peut le faire encore. La seule
+réponse défendable à « en combien de temps ce device cessera-t-il d'émettre »
+est celle qu'on a mesurée sur son propre système.
+
+Si un binôme affirme un délai sans avoir lu le journal du broker, faites-le
+relire. C'est le même réflexe que l'étape 4 : ce qui n'est pas tracé n'est pas
+constaté.
+
+**Pour un broker qui ne couperait pas** — la question 1 — les réponses
+attendues : `systemctl restart mosquitto`, avec son effet de bord majeur,
+puisque toutes les sessions de l'îlot tombent et que la supervision voit une
+panne générale là où il y avait un device à exclure. Ou, proprement, le
+greffon *dynamic security* de mosquitto, qui déconnecte un client nommément.
+Hors périmètre du cours, mais ça montre que le problème a une solution.
 
 **Les identifiants extraits de la mémoire.** L'attaquant peut se connecter sous
 l'identité du device volé, depuis n'importe où sur le réseau de l'îlot, tant
@@ -289,13 +315,21 @@ vérifiez.
 **Le journal du broker n'est pas dans journalctl.** Réflexe acquis au chantier
 0 et faux ici. Prévoyez de le dire au tableau, deux fois.
 
-**L'horloge de la passerelle.** Le Raspberry Pi n'a pas d'horloge temps réel,
-et sans route par défaut il ne synchronise plus. Les horodatages de son journal
-peuvent avoir des mois de retard, ce qui rend toute corrélation avec les
-journaux du poste impossible. Sans module RTC, annoncez-le, ou faites régler la
-date en début de séance :
+**L'horloge de la passerelle — et ce n'est pas un détail de confort.**
 
-```bash
-sudo timedatectl set-ntp false
-sudo timedatectl set-time "AAAA-MM-JJ HH:MM:SS"
-```
+Le Raspberry Pi n'a pas d'horloge temps réel, et sans route par défaut il ne
+synchronise plus. Observé le 20 décembre : la passerelle affichait le **16
+août**, exactement la même date que la semaine précédente. Systemd restaure au
+démarrage l'horodatage de son fichier d'ancrage, figé à la dernière
+synchronisation NTP réelle, et la machine ne compte ensuite que son temps sous
+tension.
+
+Conséquence directe, constatée en séance : **un jeton frappé une semaine plus
+tôt affichait 67 minutes restantes sur une validité de 60.** L'horloge avait
+reculé. Un jeton périmé redevient valide, et l'expiration — l'un des trois
+refus qu'on enseigne à l'étape 2 — cesse de fonctionner.
+
+Le RTC n'est donc pas un confort de corrélation de journaux : c'est un
+prérequis du chantier. La procédure de début de séance figure dans le
+[runbook](./runbook) ; faites-la **avant** d'allumer les devices, sous peine de
+déconnecter toute la flotte d'un bond d'horloge.

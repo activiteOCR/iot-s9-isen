@@ -145,11 +145,22 @@ def retirer_bloc_acl(device_id):
 def revoquer(device_id):
     """Retire les identifiants MQTT d'un device.
 
-    ATTENTION, et c'est la lecon de l'etape 5 : mosquitto relit son
-    fichier de mots de passe au rechargement, mais ne COUPE PAS les
-    sessions deja ouvertes. Un device compromis reste connecte jusqu'a
-    sa prochaine deconnexion. La revocation n'est pas instantanee, et
-    c'est une propriete du systeme, pas un bug a contourner.
+    La lecon de l'etape 5 tient dans ce que ce rechargement declenche, et
+    elle n'est pas celle qu'on attend.
+
+    MQTT n'exige une verification des droits qu'a la CONNEXION. On en
+    deduit naturellement qu'une session deja ouverte survit a la
+    revocation. C'est faux ici : mosquitto 2.0 reevalue les clients
+    connectes au rechargement et expulse ceux dont les identifiants ont
+    disparu. Mesure au banc sur 2.0.21 : onze secondes entre la
+    revocation et la coupure, puis des tentatives de reconnexion toutes
+    les quinze secondes, refusees par CONNACK (0, 5).
+
+    Une version anterieure ne le faisait pas, et un autre broker peut
+    laisser le device publier pendant des semaines. Le delai de
+    revocation est donc une propriete du broker, de sa version et de sa
+    configuration — jamais du protocole. Il se mesure, il ne se deduit
+    pas.
     """
     r = subprocess.run(
         ["mosquitto_passwd", "-D", str(MOSQUITTO_PASSWD), device_id],
@@ -168,8 +179,10 @@ def revoquer(device_id):
         print(f"{device_id} : identifiants retires (aucune regle ACL trouvee).")
 
     subprocess.run(["systemctl", "reload", "mosquitto"], check=False)
-    print("Sa session en cours reste ouverte jusqu'a sa prochaine "
-          "deconnexion — mesurez ce delai.")
+    print("Chronometrez l'arret effectif des publications, et lisez le journal\n"
+          "du broker pour savoir ce qui l'a provoque :\n"
+          f"  sudo grep -a '{device_id}' /var/log/mosquitto/mosquitto.log | tail\n"
+          "Le delai depend du broker et de sa version, pas du protocole.")
 
 
 def main():

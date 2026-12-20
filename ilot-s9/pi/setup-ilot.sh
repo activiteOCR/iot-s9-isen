@@ -86,15 +86,24 @@ fi
 # Tout est installe ici, tant que l'acces reseau existe encore.
 echo "[1/8] Installation des paquets"
 apt-get update -qq
-# tcpdump n'est pas un confort. Une fois eth0 passe en statique sans
-# passerelle, la Pi n'a plus d'acces aux depots : ce qui n'est pas
-# installe ici ne le sera plus. Et sans lui, impossible de voir ce qui
-# circule reellement sur le fil — le chantier gestion d'incident perd
-# son meilleur instrument, et un diagnostic reseau se fait a l'aveugle.
+# Une fois eth0 passe en statique sans passerelle, la Pi n'a plus d'acces
+# aux depots : ce qui n'est pas installe ici ne le sera jamais. Deux
+# paquets sont la pour cette raison, et pas par confort.
+#
+# tcpdump : sans lui, impossible de voir ce qui circule reellement sur le
+# fil. Le chantier gestion d'incident perd son meilleur instrument, et un
+# diagnostic reseau se fait a l'aveugle.
+#
+# fake-hwclock : le Pi n'a pas d'horloge temps reel. Sans ce paquet,
+# systemd restaure au demarrage l'horodatage de son fichier d'ancrage,
+# fige a la derniere synchronisation NTP reelle — observe en seance :
+# quatre mois de retard, et une horloge qui RECULE d'une extinction a
+# l'autre. Un jeton perime redevient alors valide, et l'expiration, qui
+# est l'un des trois refus enseignes au chantier 2, cesse de fonctionner.
 apt-get install -y -qq \
     hostapd dnsmasq \
     mosquitto mosquitto-clients \
-    nginx iw tcpdump >/dev/null
+    nginx iw tcpdump fake-hwclock >/dev/null
 systemctl unmask hostapd >/dev/null 2>&1 || true
 
 # --- 2. Reglementation radio --------------------------------------------------

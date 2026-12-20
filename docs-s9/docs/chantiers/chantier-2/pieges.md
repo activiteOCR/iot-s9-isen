@@ -18,6 +18,17 @@ coupé en deux donne un refus parfaitement trompeur.
 La casse, les espaces et les tirets sont ignorés à la réception. La longueur,
 non.
 
+## Le moniteur n'affiche plus rien, la carte a l'air plantée
+
+Avez-vous cliqué dans la fenêtre PowerShell ? Le mode **sélection rapide** de
+la console Windows gèle l'affichage dès qu'on sélectionne du texte, et ne le
+libère qu'à l'appui sur `Échap`.
+
+La carte, elle, n'a jamais cessé de parler. Appuyez sur `Échap`.
+
+C'est le faux diagnostic le plus courant de la séance, et il coûte d'autant
+plus cher qu'on en déduit généralement que la carte a planté.
+
 ## Je tape `provision` et il ne se passe rien
 
 Vous êtes branché sur le connecteur **UART** au lieu de **USB**. Les journaux
@@ -70,6 +81,31 @@ utile. Ajoutez `-a` :
 ```bash
 sudo grep -a -i denied /var/log/mosquitto/mosquitto.log
 ```
+
+## Un jeton périmé depuis des jours est accepté
+
+Regardez l'heure de la passerelle :
+
+```bash
+date
+```
+
+Le Raspberry Pi n'a pas d'horloge temps réel, et sans route par défaut il ne
+se resynchronise jamais. La sienne peut avoir des mois de retard, et surtout
+**reculer** d'une extinction à l'autre — auquel cas `mint-token --liste`
+affiche des jetons avec plus de temps restant qu'ils n'en ont jamais eu.
+
+L'expiration se calcule sur cette horloge. Signalez-le à votre enseignant
+plutôt que de chercher un défaut dans le service d'enrôlement.
+
+## Toute ma flotte s'est déconnectée d'un coup
+
+Quelqu'un vient-il de régler l'heure de la passerelle ? Un bond d'horloge fait
+expirer instantanément le keepalive de tous les clients MQTT, et le broker les
+déconnecte en bloc.
+
+Les devices se reconnectent seuls dans les quinze secondes. Ce n'est pas une
+panne, c'est une conséquence — mais sans le lien, on cherche longtemps.
 
 ## Mes publications disparaissent sans erreur
 

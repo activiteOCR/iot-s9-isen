@@ -34,28 +34,47 @@ date +%T
 sudo mint-token --revoquer dev-xxxxxx
 ```
 
-:::tip[Vérification]
-Regardez la première session. **La télémétrie continue d'arriver.**
+:::tip[Ce qu'il faut relever]
+L'heure exacte de la dernière mesure reçue. Ne la prédisez pas — chronométrez.
 :::
 
-Mesurez combien de temps. Puis redémarrez la carte, et observez le moniteur.
+Puis regardez le journal du broker, qui dira ce qui s'est réellement passé :
+
+```bash
+sudo grep -a "dev-xxxxxx" /var/log/mosquitto/mosquitto.log | tail -20
+```
 
 ## Ce que vous venez de voir
 
-Mosquitto relit son fichier de mots de passe au rechargement, mais **ne coupe
-pas les sessions déjà établies**. Un device révoqué reste connecté jusqu'à sa
-prochaine déconnexion — qui peut venir dans une seconde ou dans trois
-semaines, selon qu'il redémarre, perd la radio, ou rien du tout.
+Vous devriez trouver ceci : une dernière publication acceptée, puis
+`Client dev-xxxxxx disconnected`, puis une tentative de reconnexion toutes
+les quinze secondes, chacune refusée par un `CONNACK (0, 5)`.
 
-Ce n'est pas un défaut de mosquitto. C'est une propriété du modèle : une ACL
-et un fichier de mots de passe sont consultés **à la connexion**, pas à chaque
-message. Vous retrouverez exactement la même chose avec des certificats
-clients, où la question des listes de révocation est un sujet à elle seule.
+Autrement dit, **mosquitto a coupé la session ouverte**. Il ne s'est pas
+contenté de relire son fichier de mots de passe : il a réévalué les clients
+déjà connectés et expulsé ceux dont les identifiants avaient disparu.
 
-La bonne formulation n'est donc pas « le device est révoqué » mais « le device
-ne pourra plus se reconnecter ». La nuance est tout le problème.
+C'est une bonne nouvelle d'exploitation. Mais la conclusion à en tirer n'est
+pas « la révocation est immédiate ».
 
-## Au redémarrage
+:::danger[Ce comportement n'est pas garanti par MQTT]
+Le protocole exige seulement que les droits soient vérifiés **à la
+connexion**. Rien ne demande à un broker de réexaminer une session déjà
+établie. Mosquitto 2.0 le fait ; une version antérieure ne le faisait pas, et
+un autre broker peut très bien laisser un device révoqué publier pendant des
+semaines — jusqu'à ce qu'il redémarre, perde la radio, ou jamais.
+
+La seule formulation honnête est donc : **le délai de révocation est une
+propriété de votre broker, de sa version et de sa configuration, et il se
+mesure.** Un exploitant qui le suppose se trompe dans un sens ou dans
+l'autre.
+:::
+
+Ce n'est pas une subtilité d'école. Le jour où vous devrez répondre « en
+combien de temps ce device compromis cessera-t-il d'émettre ? », la réponse
+ne se lira dans aucune spécification.
+
+## Au redémarrage, ou à la reconnexion suivante
 
 ```text
 mqtt: AUTHENTIFICATION REFUSEE par le broker (code 5)
@@ -76,14 +95,15 @@ Une révocation est une décision humaine. La réponse l'est aussi.
 Dix lignes, à rendre en fin de séance :
 
 - le délai mesuré entre la révocation et l'arrêt effectif des publications ;
-- ce qui a provoqué cet arrêt ;
+- ce qui a provoqué cet arrêt, établi par le journal du broker et non supposé ;
 - pour une flotte de 10 000 devices dont un est compromis, ce que vous feriez
   en plus de la révocation, et pourquoi.
 
 ## Questions
 
-1. Comment forceriez-vous la déconnexion immédiate d'un device révoqué, avec
-   les outils dont vous disposez sur la passerelle ? Quel est l'effet de bord ?
+1. Le protocole MQTT n'obligeait pas mosquitto à couper cette session. Pourquoi
+   le fait-il quand même ? Et comment vous y prendriez-vous pour obtenir le
+   même résultat sur un broker qui ne le ferait pas ?
 
 2. Un attaquant qui a volé un device récupère ses identifiants dans la mémoire
    non volatile. Que peut-il faire avec, et jusqu'à quand ?
