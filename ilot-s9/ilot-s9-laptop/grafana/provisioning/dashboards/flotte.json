@@ -1,5 +1,7 @@
 {
-  "annotations": { "list": [] },
+  "annotations": {
+    "list": []
+  },
   "editable": true,
   "graphTooltip": 1,
   "links": [],
@@ -8,40 +10,90 @@
       "type": "table",
       "title": "État de la flotte — silence depuis la dernière donnée",
       "description": "Ne lit PAS le topic d'état. Calcule, pour chaque device, le temps écoulé depuis sa dernière donnée reçue. Un device coupé par le broker — révoqué, rejeté — reste 'online' dans la série d'état mais apparaît ici en rouge. C'est le seul indicateur de présence sur lequel on puisse compter.",
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
-      "datasource": { "type": "influxdb", "uid": "influx-ilot" },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx-ilot"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "influxdb", "uid": "influx-ilot" },
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influx-ilot"
+          },
           "query": "from(bucket: \"iot\")\n  |> range(start: -6h)\n  |> filter(fn: (r) => r._measurement == \"telemetrie\")\n  |> group(columns: [\"ilot\", \"device\"])\n  |> last()\n  |> map(fn: (r) => ({\n      ilot: r.ilot,\n      device: r.device,\n      silence_s: (float(v: int(v: now())) - float(v: int(v: r._time))) / 1000000000.0\n  }))\n  |> group()\n  |> sort(columns: [\"silence_s\"], desc: true)"
         }
       ],
       "options": {
         "showHeader": true,
         "cellHeight": "sm",
-        "footer": { "show": false, "reducer": ["sum"], "countRows": false, "fields": "" }
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
       },
       "fieldConfig": {
         "defaults": {
-          "custom": { "align": "auto", "cellOptions": { "type": "auto" }, "inspect": false }
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          }
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "silence_s" },
+            "matcher": {
+              "id": "byName",
+              "options": "silence_s"
+            },
             "properties": [
-              { "id": "displayName", "value": "silence" },
-              { "id": "unit", "value": "s" },
-              { "id": "decimals", "value": 0 },
-              { "id": "custom.cellOptions", "value": { "type": "color-background" } },
+              {
+                "id": "displayName",
+                "value": "silence"
+              },
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
               {
                 "id": "thresholds",
                 "value": {
                   "mode": "absolute",
                   "steps": [
-                    { "color": "green", "value": null },
-                    { "color": "orange", "value": 20 },
-                    { "color": "red", "value": 60 }
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 20
+                    },
+                    {
+                      "color": "red",
+                      "value": 60
+                    }
                   ]
                 }
               }
@@ -54,18 +106,37 @@
       "type": "timeseries",
       "title": "Uptime — les redémarrages se voient ici",
       "description": "Une courbe en dents de scie signale un device qui redémarre. Personne ne le signalera à votre place : un objet qui reboote toutes les heures publie sa télémétrie normalement et n'alerte sur rien.",
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
-      "datasource": { "type": "influxdb", "uid": "influx-ilot" },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx-ilot"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "influxdb", "uid": "influx-ilot" },
-          "query": "from(bucket: \"iot\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetrie\" and r.metrique == \"uptime\")\n  |> group(columns: [\"device\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)"
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influx-ilot"
+          },
+          "query": "from(bucket: \"iot\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetrie\" and r.metrique == \"uptime\")\n  |> group(columns: [\"device\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\\n  |> drop(columns: [\"_start\", \"_stop\"])"
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true, "calcs": [] },
-        "tooltip": { "mode": "multi", "sort": "none" }
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -86,18 +157,37 @@
       "type": "timeseries",
       "title": "Température",
       "description": "La donnée métier — celle pour laquelle l'objet existe. Elle a l'air d'être l'essentiel et elle est, en exploitation, la moins informative : un device qui ment publie des températures parfaitement plausibles.",
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
-      "datasource": { "type": "influxdb", "uid": "influx-ilot" },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx-ilot"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "influxdb", "uid": "influx-ilot" },
-          "query": "from(bucket: \"iot\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetrie\" and r.metrique == \"temperature\")\n  |> group(columns: [\"device\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)"
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influx-ilot"
+          },
+          "query": "from(bucket: \"iot\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetrie\" and r.metrique == \"temperature\")\n  |> group(columns: [\"device\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\\n  |> drop(columns: [\"_start\", \"_stop\"])"
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true, "calcs": [] },
-        "tooltip": { "mode": "multi", "sort": "none" }
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -118,18 +208,37 @@
       "type": "timeseries",
       "title": "Qualité radio — RSSI (dBm)",
       "description": "Un RSSI qui se dégrade précède souvent une perte de connexion. C'est l'une des rares métriques qui permet d'anticiper au lieu de constater. En dessous de -75 dBm environ, les retransmissions commencent à se voir.",
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
-      "datasource": { "type": "influxdb", "uid": "influx-ilot" },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx-ilot"
+      },
       "targets": [
         {
           "refId": "A",
-          "datasource": { "type": "influxdb", "uid": "influx-ilot" },
-          "query": "from(bucket: \"iot\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetrie\" and r.metrique == \"rssi\")\n  |> group(columns: [\"device\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)"
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influx-ilot"
+          },
+          "query": "from(bucket: \"iot\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetrie\" and r.metrique == \"rssi\")\n  |> group(columns: [\"device\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\\n  |> drop(columns: [\"_start\", \"_stop\"])"
         }
       ],
       "options": {
-        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true, "calcs": [] },
-        "tooltip": { "mode": "multi", "sort": "none" }
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
       },
       "fieldConfig": {
         "defaults": {
@@ -150,13 +259,20 @@
   ],
   "refresh": "10s",
   "schemaVersion": 39,
-  "tags": ["ilot"],
-  "templating": { "list": [] },
-  "time": { "from": "now-1h", "to": "now" },
+  "tags": [
+    "ilot"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
   "timepicker": {},
   "timezone": "browser",
   "title": "Flotte de l'îlot",
   "uid": "flotte-ilot",
-  "version": 1,
+  "version": 2,
   "weekStart": ""
 }
