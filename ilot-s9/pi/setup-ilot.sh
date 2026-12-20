@@ -275,6 +275,16 @@ server {
     add_header Cache-Control "no-store";
     gzip off;
     location / { try_files $uri $uri/ =404; }
+
+    # Cible des notifications d'alerte Grafana (chantier 3).
+    #
+    # nginx journalise l'heure et le fait qu'une alerte est arrivee, pas son
+    # contenu : $request_body reste vide quand le corps n'est jamais lu. C'est
+    # assume. Un canal de notification sans contexte renvoie au tableau de
+    # bord pour savoir laquelle a sonne, et c'est exactement a quoi ressemble
+    # une astreinte mal outillee — autant que les etudiants le sentent une
+    # fois plutot qu'on le leur raconte.
+    location /alerte { return 204; }
 }
 EOF
 ln -sf /etc/nginx/sites-available/firmware /etc/nginx/sites-enabled/firmware
