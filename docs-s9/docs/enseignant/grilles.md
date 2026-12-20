@@ -99,7 +99,37 @@ Sans lui, l'îlot n'a constaté qu'une absence.
 
 ## Chantier 3 — Superviser une flotte
 
-Grille à écrire avec le chantier.
+| Critère | Points |
+|---|---|
+| Les quatre étages de la chaîne, avec la colonne « si ça ne répond rien » | 3 |
+| La preuve que le topic d'état ment, dans les **deux** cas | 5 |
+| Deux panneaux ajoutés, chacun justifié par une décision | 3 |
+| Une alerte qui sonne **en nommant le device**, journal nginx à l'appui | 4 |
+| Les trois délais mesurés | 3 |
+| Ce que la supervision ne voit pas | 2 |
+
+Le deuxième critère est le plus lourd. Un îlot qui montre seulement le
+`offline` tardif de la coupure d'alimentation n'a vu que la moitié du
+problème — et c'est la moitié rassurante. Ce qui est noté, c'est d'avoir
+établi que la révocation ne produit **rien**, et de l'avoir établi en
+regardant la série, pas en nous croyant sur parole.
+
+Au quatrième critère, l'étiquette `device` sur l'instance d'alerte n'est pas
+un détail de présentation : sans elle, la notification est inexploitable à
+quinze objets. Une alerte qui sonne sans nommer son sujet vaut la moitié des
+points.
+
+Sur les délais, même exigence qu'au chantier 2 : une valeur annoncée sans
+horodatage à l'appui a été devinée, y compris si elle est juste. Et attendez
+le relevé de l'ancrage du `group_interval` — l'îlot qui a compris qu'il se
+compte depuis l'envoi précédent et non depuis le retour à la normale a
+vraiment regardé ses propres chiffres.
+
+Le dernier critère n'a pas de bonne réponse, seulement des réponses
+défendables. Notez l'honnêteté du constat, pas l'ambition du remède. Un îlot
+qui écrit « nous ne saurions pas qu'un device est mort s'il l'est depuis
+assez longtemps pour sortir de la fenêtre » a mieux travaillé qu'un îlot qui
+propose une architecture.
 
 ## Chantier 4 — Mettre à jour une flotte
 
