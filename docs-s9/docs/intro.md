@@ -77,6 +77,13 @@ préparatifs à réaliser chez vous, avec une connexion Internet correcte. Vingt
 Wi-Fi de l'école, c'est une séance perdue.
 :::
 
+## Évaluation
+
+Pas d'examen écrit. Vous êtes évalués sur ce que vous produisez en séance, et
+sur un post-mortem d'incident présenté en fin de cours. Les détails sont sur
+la page [Comment vous êtes évalués](./evaluation) — lisez-la avant la première
+séance, les critères y sont annoncés à l'avance.
+
 ## Si le site est inaccessible
 
 L'accès Internet en salle n'est pas garanti. Chaque passerelle sert une copie
