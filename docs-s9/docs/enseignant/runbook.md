@@ -89,7 +89,7 @@ Diagnostic : `mosquitto -c /etc/mosquitto/mosquitto.conf -v`.
 **Le PMF doit rester désactivé.** Le module Inventek ISM43362 des cartes ST ne
 le supporte pas. Ne pas « renforcer » `ieee80211w`.
 
-## Réponses aux objectifs bonus
+## Réponses aux exercices « Pour aller plus loin »
 
 **Le double message de bridge.** `st/bridge/ilotN` apparaît sous deux formes
 sur le broker central : la version nue, publiée localement par le broker de
@@ -126,15 +126,9 @@ pour ajuster le découpage des 24 heures.
 
 ## Grille d'évaluation
 
-| Critère | Points |
-|---|---|
-| Schéma : interfaces et adresses correctes | 4 |
-| Schéma : services et ports | 3 |
-| Schéma : sens de circulation et transformation du bridge | 3 |
-| Vérificateur au vert, horodaté | 4 |
-| Réponse sur le double message | 3 |
-| Objectifs bonus | +3 |
+Les grilles des six chantiers et celle de la soutenance sont regroupées sur
+une page unique : [Évaluation — pondération et grilles](./grilles).
 
-Le schéma est noté sur son utilité opérationnelle : un collègue n'ayant jamais
-vu l'îlot doit pouvoir intervenir avec. Ni l'esthétique ni l'exhaustivité ne
-sont valorisées.
+La ligne « objectifs bonus » qui figurait ici a disparu. Il n'y a pas de bonus
+dans ce cours : les exercices « Pour aller plus loin » occupent utilement les
+îlots en avance, sans points à la clé.

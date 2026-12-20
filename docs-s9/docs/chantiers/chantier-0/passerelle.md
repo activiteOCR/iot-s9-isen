@@ -118,7 +118,7 @@ Un schéma d'une page faisant apparaître :
 Mermaid, Draw.io ou papier — peu importe. Ce qui compte est qu'un collègue
 n'ayant jamais vu l'îlot puisse s'en servir pour intervenir.
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 La passerelle n'a aucune route par défaut. Elle ne peut donc joindre ni
 Internet, ni le réseau de l'école. Listez trois conséquences concrètes de ce
 choix pour l'exploitation : une positive, une négative, une qui vous

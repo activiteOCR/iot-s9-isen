@@ -115,7 +115,7 @@ est-il encore envisageable ? Quelle stratégie proposeriez-vous à la place ?
 Cette dernière question est le sujet du module sur le passage à l'échelle.
 Formulez une hypothèse maintenant, vous la confronterez plus tard.
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 Le device publie chaque étape sur `evt/dev01/ota`. Abonnez-vous-y depuis le
 broker central du laptop et refaites une mise à jour. Vous venez de piloter une
 campagne **sans câble série** — ce qui est la seule façon de procéder en

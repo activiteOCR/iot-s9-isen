@@ -1,7 +1,7 @@
 ---
 id: corrige-passerelle
 title: Corrigé — Cartographier la passerelle
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 # Corrigé — Chantier 0, étape 3

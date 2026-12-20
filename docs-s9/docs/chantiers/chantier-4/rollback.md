@@ -96,7 +96,7 @@ retourne-t-elle sur la 1.2.0 ? Expliquez.
 1.2.0 jusqu'à la reprise de la télémétrie en 1.1.0. Sur une flotte de 10 000
 devices, qu'est-ce que ce chiffre représente ?
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 Déployez une 1.3.0 qui démarre mais **plante** après trente secondes, par
 exemple en déréférençant un pointeur nul. Le comportement est-il le même ? Le
 chien de garde change-t-il quelque chose ? C'est le cas le plus favorable au

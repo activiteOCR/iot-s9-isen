@@ -32,7 +32,7 @@ vous le reverrez au module sur la supervision.
 informations utiles : le chiffrement, la norme radio effectivement négociée, et
 l'état des trames de gestion protégées.
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 Votre carte fait du Wi-Fi 6. Le journal indique pourtant `phy: bgn`, soit du
 802.11n. Pourquoi ? Et que faudrait-il changer pour exploiter le Wi-Fi 6 ?
 Évaluez ce que ça coûterait pour ce que ça rapporterait sur une flotte de

@@ -1,7 +1,7 @@
 ---
 id: corrige-chantier-1
 title: Corrigé — Chantier 1 (device)
-sidebar_position: 3
+sidebar_position: 4
 ---
 
 # Corrigé — Chantier 1

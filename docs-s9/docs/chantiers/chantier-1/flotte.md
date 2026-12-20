@@ -85,7 +85,7 @@ Les mêmes messages arrivent, préfixés du nom de votre îlot. C'est le bridge
 que vous avez identifié au chantier 0 — et c'est ce qui permettra, au module
 sur la scalabilité, de superviser les cinq îlots depuis un point unique.
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 Écrivez l'expression d'abonnement qui capte **uniquement les événements de
 redémarrage de tous les devices de tous les îlots**, sur le broker central.
 Vérifiez-la en redémarrant une carte.

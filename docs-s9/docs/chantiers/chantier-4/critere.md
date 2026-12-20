@@ -68,7 +68,7 @@ Votre note tient en dix lignes, propose des valeurs chiffrées, et explique ce
 que vous acceptez de perdre dans chaque sens.
 :::
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 Le déploiement progressif consiste à mettre à jour 1 % de la flotte, observer,
 puis 10 %, puis le reste. Avec le mécanisme dont vous disposez, quelles
 informations devriez-vous collecter entre deux paliers pour décider de

@@ -92,7 +92,7 @@ Si rien n'apparaît : voir
 Gardez cet abonnement ouvert dans un terminal pendant toute la suite du
 chantier — il vous servira de témoin permanent.
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 Ce même message apparaît sous deux formes différentes. Trouvez-les et expliquez
 la différence. La réponse est dans le mécanisme du bridge, pas dans un
 dysfonctionnement.

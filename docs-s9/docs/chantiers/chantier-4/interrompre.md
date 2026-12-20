@@ -89,7 +89,7 @@ Qu'est-ce qui l'empêche, au-delà de cette seule vérification ? Regardez ce qu
 le chargeur d'amorçage affiche juste avant le redémarrage lors d'une mise à
 jour réussie.
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 Plutôt que de couper le serveur, coupez le **lien radio** : éteignez le point
 d'accès de la passerelle en pleine mise à jour, ou éloignez brutalement la
 carte. Le comportement est-il identique ? Et combien de temps le device

@@ -81,7 +81,7 @@ Sans elle, une image fraîchement installée est considérée valide dès son
 premier démarrage, et le chargeur d'amorçage ne reviendra **jamais** en arrière.
 Tout le reste du chantier serait sans effet.
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 `CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK` existe aussi, et fait presque l'inverse :
 il interdit d'installer une version antérieure. Dans quel cas voudrait-on ça ?
 Et quel risque d'exploitation cette protection introduit-elle ?

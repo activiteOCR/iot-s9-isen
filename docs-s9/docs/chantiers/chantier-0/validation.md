@@ -109,7 +109,7 @@ le genre de raisonnement que le module 3 vous demandera.
 - la sortie complète du vérificateur, horodatée
 - votre réponse sur le double message du bridge
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 Coupez le câble Ethernet, publiez trois messages depuis la passerelle, puis
 rebranchez. Combien de messages arrivent sur votre laptop ? Regardez la
 directive `cleansession` dans la configuration du bridge et expliquez le

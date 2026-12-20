@@ -1,7 +1,7 @@
 ---
 id: reception-nfc
 title: À faire à réception du matériel NFC
-sidebar_position: 6
+sidebar_position: 7
 ---
 
 # À faire à réception du matériel NFC

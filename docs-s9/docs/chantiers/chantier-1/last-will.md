@@ -67,7 +67,7 @@ mise à jour est muet pendant quelques secondes, et ce n'est pas un incident.
 Vous implémenterez cette alerte au module sur la supervision ; le travail
 conceptuel se fait ici.
 
-:::info[Objectif bonus]
+:::info[Pour aller plus loin]
 Réduisez le `keepalive` à 10 secondes, recompilez, et mesurez de nouveau le
 délai de détection. Puis répondez : pourquoi ne pas le mettre à 1 seconde ?
 Chiffrez le coût sur une flotte de 10 000 devices — en messages par seconde
