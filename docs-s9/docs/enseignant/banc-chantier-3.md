@@ -1,7 +1,7 @@
 ---
 id: banc-chantier-3
 title: Banc — Chantier 3 (mesures du 20/12)
-sidebar_position: 8
+sidebar_position: 9
 ---
 
 # Banc chantier 3 — ce qui a été mesuré le 20 décembre 2026
