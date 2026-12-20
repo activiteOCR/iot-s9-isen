@@ -27,14 +27,24 @@ stockage, une visualisation. Chaque étage se remplace indépendamment.
 
 ## Lancer la pile
 
-Placez le dossier dans un chemin court, sans accent ni espace — sur Windows,
+Clonez le dépôt dans un chemin court, sans accent ni espace — sur Windows,
 directement dans votre profil utilisateur.
 
 ```bash
-cd iot-s9/laptop
+cd iot-s9-isen/ilot-s9/ilot-s9-laptop
 docker compose up -d
 docker compose ps
 ```
+
+:::warning[Lancez la pile depuis le dépôt, pas depuis une copie]
+Il est tentant de recopier `ilot-s9-laptop` ailleurs, « pour ne pas abîmer le
+dépôt ». Ne le faites pas. Une copie ne reçoit aucun `git pull` : les
+correctifs de configuration arrivent dans le dépôt et votre pile continue de
+tourner sur la version du premier jour, sans que rien ne le signale.
+
+Les fichiers de configuration sont montés en lecture seule dans les
+conteneurs — la pile ne peut pas abîmer le dépôt.
+:::
 
 Les quatre conteneurs doivent afficher `running`. Un service en `restarting`
 signale un fichier de configuration mal monté :

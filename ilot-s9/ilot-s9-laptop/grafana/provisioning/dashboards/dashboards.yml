@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+# Fournisseur de tableaux de bord
+#
+# Grafana charge tous les .json de ce repertoire au demarrage. Le tableau de
+# bord de la flotte arrive donc d'office sur les cinq ilots, sans que
+# personne ait a l'importer.
+#
+# allowUiUpdates: true est deliberé. Le tableau de bord provisionne est un
+# POINT DE DEPART, pas un livrable fige : les etudiants doivent pouvoir y
+# ajouter leurs panneaux et sauvegarder. Sans cette option, Grafana refuse
+# toute modification depuis l'interface, et le chantier se reduirait a
+# regarder.
+# ---------------------------------------------------------------------------
+apiVersion: 1
+
+providers:
+  - name: ilot
+    orgId: 1
+    folder: ''
+    type: file
+    disableDeletion: false
+    allowUiUpdates: true
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/provisioning/dashboards
+      foldersFromFilesStructure: false

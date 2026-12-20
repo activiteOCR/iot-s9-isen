@@ -42,8 +42,8 @@ contextuel de l'icône Docker.
 ## 3. Récupérer le dépôt et les images
 
 ```bash
-git clone <URL_DU_DEPOT> iot-s9
-cd iot-s9/laptop
+git clone <URL_DU_DEPOT> iot-s9-isen
+cd iot-s9-isen/ilot-s9/ilot-s9-laptop
 docker compose pull
 ```
 

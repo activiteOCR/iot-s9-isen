@@ -2,6 +2,10 @@ apiVersion: 1
 
 datasources:
   - name: InfluxDB
+    # L'uid est fige volontairement : les tableaux de bord provisionnes y
+    # font reference. Sans lui, Grafana en genere un different a chaque
+    # installation, et les panneaux arrivent vides sur les autres ilots.
+    uid: influx-ilot
     type: influxdb
     access: proxy
     url: http://influxdb:8086
