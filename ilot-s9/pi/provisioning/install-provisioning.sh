@@ -62,6 +62,13 @@ fi
 echo "[1/4] Installation des scripts"
 install -m 755 enroll-server.py /usr/local/bin/enroll-server
 install -m 755 mint-token.py    /usr/local/bin/mint-token
+
+# Outil enseignant du chantier 5. Mode 750 et non 755 : les etudiants ont
+# un compte sur la passerelle, et un script nomme « injecter-panne »
+# repond a lui seul a la question qu'on leur pose ce jour-la.
+if [[ -f injecter-panne.py ]]; then
+    install -m 750 -o root -g root injecter-panne.py /usr/local/sbin/injecter-panne
+fi
 mkdir -p /var/lib/ilot
 
 cat > /etc/systemd/system/ilot-enroll.service <<EOF
