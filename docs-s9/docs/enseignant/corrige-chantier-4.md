@@ -34,7 +34,7 @@ plus jamais accepter de mise à jour.
 
 **Pourquoi un nom de fichier plutôt qu'une URL.** L'opérateur n'a pas à
 connaître l'adresse de la passerelle du site concerné. Le device, lui, la
-connaît forcément. La même commande fonctionne donc sur les cinq îlots — et
+connaît forcément. La même commande fonctionne donc sur tous les îlots — et
 sur les mille sites d'un déploiement réel. C'est le même principe que
 `broker.ilot` au chantier 1 : ne jamais faire porter à l'émetteur ce qui dépend
 du site.

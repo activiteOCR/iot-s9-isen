@@ -50,7 +50,7 @@ docker compose exec mosquitto mosquitto_sub -t 'ilot+/tel/#' -v -W 10
 ```
 
 Notez le préfixe : les topics arrivent sous `ilotN/`. C'est le bridge qui
-l'ajoute, et c'est ce qui permettra plus tard de distinguer cinq îlots dans
+l'ajoute, et c'est ce qui permettra plus tard de distinguer les îlots dans
 une seule base.
 
 ### Étage 3 — le collecteur écrit-il ?

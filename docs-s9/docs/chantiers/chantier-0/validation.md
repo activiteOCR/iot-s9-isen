@@ -81,7 +81,7 @@ ilot3/evt/dev01/boot {"version":"1.0.0"}
 ```
 
 Le préfixe `ilot3/` n'a pas été tapé : il a été ajouté au passage du bridge.
-C'est ce qui permettra aux cinq îlots de remonter vers un broker commun sans
+C'est ce qui permettra aux îlots de remonter vers un broker commun sans
 que leurs topics entrent en collision.
 :::
 

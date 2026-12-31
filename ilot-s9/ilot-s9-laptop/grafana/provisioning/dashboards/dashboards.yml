@@ -2,7 +2,7 @@
 # Fournisseur de tableaux de bord
 #
 # Grafana charge tous les .json de ce repertoire au demarrage. Le tableau de
-# bord de la flotte arrive donc d'office sur les cinq ilots, sans que
+# bord de la flotte arrive donc d'office sur chaque ilot, sans que
 # personne ait a l'importer.
 #
 # allowUiUpdates: true est deliberé. Le tableau de bord provisionne est un

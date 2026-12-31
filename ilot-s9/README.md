@@ -199,7 +199,7 @@ iw dev wlan0 info | grep txpower
 - [ ] Changer les clés WiFi, le token InfluxDB et le mot de passe Grafana
 - [ ] Vérifier le firmware du module WiFi des cartes ST, et noter la version
 - [ ] Cloner l'image SD du Pi validé sur les quatre autres
-- [ ] Faire tourner `check-ilot.sh` sur les cinq îlots simultanément, tous
+- [ ] Faire tourner `check-ilot.sh` sur tous les îlots simultanément, tous
       les devices allumés — c'est le seul test qui révèle les collisions radio
 - [ ] Mesurer le temps de téléchargement de quatre binaires en parallèle
       depuis `nginx`, pour calibrer le TP OTA

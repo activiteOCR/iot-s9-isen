@@ -110,6 +110,6 @@ et c'est ce qu'on vous demande.
    ou une alerte métier ? Qui doit la recevoir, et est-ce la même personne
    que pour « device muet » ?
 
-3. Vos cinq îlots partagent une base. Comment feriez-vous pour qu'une panne
+3. Les îlots de la salle partagent une base. Comment feriez-vous pour qu'une panne
    générale — la salle entière qui perd le réseau — produise **une**
    notification et non quinze ?

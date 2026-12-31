@@ -152,7 +152,47 @@ le justifiant.
 
 ## Chantier 5 — Gestion d'incident
 
-Grille à écrire avec le chantier.
+La note porte sur la conduite, pas sur la réussite. Un îlot qui n'a pas
+trouvé la cause peut atteindre une bonne note ; un îlot qui l'a trouvée en
+redémarrant tout au hasard, non.
+
+| Critère | Points |
+|---|---|
+| Chronologie horodatée, avec la colonne des sources | 6 |
+| Section détection, honnête et reliée aux choix du chantier 3 | 6 |
+| Analyse : symptôme, cause immédiate, cause racine séparés | 4 |
+| Ce qui a été écarté, et sur quelle preuve | 4 |
+| Actions de prévention concrètes et vérifiables | 3 |
+| Preuve du rétablissement, autre que « ça remarche » | 2 |
+
+Les deux premiers critères font la moitié de la note, et c'est le point de
+ce chantier.
+
+**Sur la chronologie**, la colonne *Source* est le critère réel. Une ligne
+horodatée sans source est un souvenir. Vérifiez en particulier l'heure de
+début : elle se lit sur le dernier point du device dans InfluxDB, pas à
+l'instant où l'îlot s'en est aperçu. Confondre les deux est l'erreur la plus
+fréquente, et elle fausse tout le reste du document.
+
+**Sur la détection**, notez l'honnêteté avant la performance. Un îlot qui
+écrit « nous ne l'aurions pas su, parce que notre seuil était à dix minutes
+et que nous n'avions pas ajouté de panneau par device » mérite les six
+points. Un îlot que vous êtes allé chercher à T+40 et dont le post-mortem
+laisse entendre qu'il a été prévenu par son alerte n'en mérite aucun.
+Relevez vos propres heures pendant la séance : vous serez le seul à pouvoir
+trancher.
+
+**Sur l'analyse**, la cause immédiate est à la portée de tous une fois la
+panne trouvée. Ce qui se note, c'est la cause racine — et elle est double :
+une modification appliquée sans vérification, et l'absence de garde-fou qui
+aurait signalé qu'un device authentifié ne publiait plus. Un îlot qui ne
+voit que la première moitié obtient deux points sur quatre.
+
+**Sur la prévention**, écartez sans discuter « être plus vigilants » et
+« mieux documenter ». Une action se vérifie ou n'existe pas.
+
+Le critère du rétablissement vaut peu volontairement : c'est le plus facile,
+et le chantier ne porte pas là-dessus.
 
 ---
 

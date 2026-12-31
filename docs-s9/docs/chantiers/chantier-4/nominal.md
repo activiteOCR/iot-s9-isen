@@ -107,7 +107,7 @@ Relevez dans le journal la durée du téléchargement et calculez le débit rée
 Puis répondez :
 
 **Combien de temps pour mettre à jour les quatre devices de votre îlot**, s'ils
-téléchargent en même temps ? Et les cinq îlots, soit une vingtaine de devices ?
+téléchargent en même temps ? Et tous les îlots de la salle réunis ?
 
 **Et si la flotte comptait 10 000 devices ?** Le téléchargement simultané
 est-il encore envisageable ? Quelle stratégie proposeriez-vous à la place ?

@@ -28,8 +28,8 @@ sudo hostnamectl set-hostname ilotN
 sudo ./setup-ilot.sh N
 ```
 
-**Le test des cinq îlots simultanés ne se simule pas.** Cinq points d'accès en
-2,4 GHz dans une même salle, tous les devices allumés. À faire en conditions
+**Le test de tous les îlots simultanés ne se simule pas.** Tous les points
+d'accès en 2,4 GHz dans une même salle, tous les devices allumés. À faire en conditions
 réelles avant la première séance.
 
 ## Au début de CHAQUE séance : régler l'horloge des passerelles

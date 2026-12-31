@@ -66,8 +66,10 @@ iw dev wlan0 info
 sudo cat /etc/hostapd/hostapd.conf
 ```
 
-Quel canal ? Quel chiffrement ? Quelle puissance d'émission, et pourquoi
-si basse à votre avis, sachant qu'il y a cinq îlots dans la salle ?
+Quel canal ? Quel chiffrement ? Quelle puissance d'émission ?
+
+Comptez les îlots de la salle, puis demandez-vous pourquoi cette puissance
+est si basse à votre avis. Relevez aussi le canal de vos voisins.
 
 ### Qui distribue les adresses aux devices ?
 

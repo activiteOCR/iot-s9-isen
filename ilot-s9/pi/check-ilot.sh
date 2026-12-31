@@ -71,7 +71,7 @@ if [[ -n "${TX}" ]]; then
         info "puissance d'emission ${TX} dBm — non reglable sur WiFi integre"
         info "Broadcom. Non bloquant : la separation repose sur les canaux."
     else
-        rouge "puissance d'emission ${TX} dBm — trop forte pour 5 ilots"
+        rouge "puissance d'emission ${TX} dBm — trop forte quand plusieurs ilots partagent la salle"
         info "systemctl restart wifi-txpower.service"
     fi
 fi

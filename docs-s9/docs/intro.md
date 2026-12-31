@@ -18,14 +18,14 @@ surveiller, la mettre à jour et la réparer quand elle casse.
 
 ## Votre îlot
 
-Vous travaillez par groupes de 4 à 5, sur une infrastructure indépendante.
+Vous travaillez en petit groupe, sur une infrastructure indépendante, avec un
+device par personne.
 
 ```mermaid
 graph LR
     E1[ESP32 dev01] --- AP
     E2[ESP32 dev02] --- AP
     E3[ESP32 dev03] --- AP
-    E4[ESP32 dev04] --- AP
     AP[Passerelle<br/>Raspberry Pi] ---|Ethernet| L[Laptop<br/>supervision]
 
     subgraph passerelle [ ]

@@ -47,7 +47,7 @@ Descendez jusqu'à **Configuration de l'ilot** et renseignez :
 :::note[Pourquoi un nom et pas une adresse IP]
 L'URI vise `broker.ilot`, pas `192.168.N0.1`. Ce nom est résolu par le serveur
 DNS de **votre** passerelle. Conséquence : le même binaire fonctionne sur les
-cinq îlots sans recompilation. Retenez le principe — un firmware ne doit jamais
+tous les îlots sans recompilation. Retenez le principe — un firmware ne doit jamais
 coder en dur ce qui dépend du site où il sera déployé.
 :::
 

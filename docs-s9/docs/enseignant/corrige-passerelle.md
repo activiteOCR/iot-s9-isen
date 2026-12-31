@@ -121,13 +121,19 @@ Extraits attendus de `hostapd.conf` :
 | puissance | 10 dBm | bridée |
 
 **Pourquoi une puissance si basse.** C'est la question qui discrimine. La
-bande 2,4 GHz ne compte que **trois canaux sans recouvrement** — 1, 6 et 11 —
-pour cinq îlots. Deux îlots partagent donc forcément un canal. Réduire la
-puissance réduit la taille de chaque cellule : on couvre une table, pas la
-salle, ce qui limite la contention de temps d'antenne entre îlots voisins.
+bande 2,4 GHz ne compte que **trois canaux sans recouvrement** — 1, 6 et 11.
+Réduire la puissance réduit la taille de chaque cellule : on couvre une
+table, pas la salle, ce qui limite la contention de temps d'antenne entre
+îlots voisins.
+
+Au-delà de trois îlots, deux d'entre eux partagent forcément un canal, et
+l'argument devient une contrainte de la salle plutôt qu'une question
+d'échelle. Adaptez selon l'effectif de l'année : avec trois îlots ou moins,
+chacun a son canal, et la bonne question devient « et si nous étions dix ? ».
 
 Réponse partielle acceptable : « pour que les îlots ne se gênent pas ».
-Réponse complète : mentionne les trois canaux disponibles pour cinq îlots.
+Réponse complète : mentionne les trois canaux sans recouvrement et le
+nombre d'îlots de la salle.
 
 Réponse à écarter : « pour économiser la batterie » ou « pour la sécurité ».
 Le Pi est sur secteur, et 10 dBm reste largement audible depuis le couloir.
@@ -186,7 +192,7 @@ sortie du bridge**, pas à l'émission.
 C'est le point le plus important de tout le chantier. Réponse complète : ils
 doivent comprendre que le device ignore tout de son îlot, qu'il publie sur un
 topic local, et que c'est l'infrastructure qui le situe. D'où le fait que le
-même firmware fonctionne sur les cinq îlots sans recompilation.
+même firmware fonctionne sur tous les îlots sans recompilation.
 
 Réponse incomplète mais acceptable : « le bridge ajoute `ilot3/` devant ».
 
