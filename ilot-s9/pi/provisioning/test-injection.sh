@@ -164,6 +164,16 @@ verifier "bridge seul : refuse au lieu de viser le pont" "rien a museler" "$S"
 S=$(lancer --injecter --reparer)
 verifier "--injecter et --reparer : refuse" "s'excluent" "$S"
 
+# --- Programmation ----------------------------------------------------------
+acl_trois_devices
+S=$(lancer --programmer 90)
+verifier "programmer : passe par systemd-run, pas par at" "systemd-run" "$S"
+verifier "programmer : delai relatif"      "--on-active=90min" "$S"
+verifier "programmer : lance bien --injecter" "--injecter" "$S"
+
+S=$(lancer --programmer 45 --device dev-ccc333)
+verifier "programmer : transmet la cible"  "--device dev-ccc333" "$S"
+
 S=$(python3 "$SCRIPT" --fichier "$TMP/absent.acl" --simuler 2>&1)
 verifier "ACL absente : message clair"      "introuvable" "$S"
 

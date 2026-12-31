@@ -16,6 +16,22 @@ Le dépôt étudiant doit être séparé — `ilot-s9/ilot-s9-laptop/` et
 fait, ne communiquez pas l'URL de ce dépôt-ci.
 :::
 
+:::warning[Ce chantier n'a pas encore été éprouvé au banc]
+Contrairement aux cinq autres, il a été écrit avant d'avoir tourné sur une
+vraie passerelle. L'outil d'injection est couvert par un banc d'essai de
+trente-quatre vérifications, mais hors passerelle, avec le broker simulé.
+
+Trois points restent à confirmer sur matériel avant la première séance :
+
+- que `systemctl reload mosquitto` relise bien `devices.acl`, et que le refus
+  s'applique à un client **déjà connecté** — c'est exactement le genre
+  d'hypothèse qui s'est révélée fausse sur la révocation au chantier 2 ;
+- que le topic d'état reste bien `online` pendant toute la panne ;
+- le délai réel entre l'injection et le premier point manquant.
+
+Une répétition d'une demi-heure sur un îlot suffit.
+:::
+
 ## Le scénario
 
 Un device par îlot perd le droit d'écrire sur ses topics de télémétrie. Ses
@@ -80,12 +96,19 @@ Le décompte est **relatif**, pas absolu. Les passerelles n'ont pas de RTC et
 systemd restaure l'heure depuis l'horodatage d'un fichier au démarrage : une
 heure absolue ferait partir la panne au mauvais moment, ou jamais.
 
+La programmation pose un minuteur systemd transitoire, et non une tâche
+`at` : le paquet `at` n'est pas installé sur les passerelles, et une fois
+`eth0` en statique sans passerelle par défaut, plus rien ne s'installe.
+
+```bash
+systemctl list-timers injection-panne.timer   # vérifier
+systemctl stop injection-panne.timer          # annuler
+```
+
 Comptez le délai depuis l'instant où vous lancez la commande sur la dernière
 passerelle, pour que les îlots basculent à peu près ensemble. Vingt minutes
 de cadrage plus une marge donnent un délai de l'ordre de 30 à 40 minutes —
 ajustez selon votre propre déroulé.
-
-Vérifiez avec `atq`, annulez avec `atrm`.
 
 ### Le jour même, en fin de séance
 

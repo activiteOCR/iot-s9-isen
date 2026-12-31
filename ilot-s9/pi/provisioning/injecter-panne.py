@@ -26,10 +26,10 @@ plus facile a trouver — le script le signale.
     injecter-panne.py --programmer 90      injection dans 90 minutes
     injecter-panne.py --reparer --tous     remet tout en etat
 
-Le mode --programmer passe par `at` et compte en RELATIF. L'horloge des
-passerelles n'est pas fiable — pas de RTC, et systemd restaure l'heure
-depuis l'horodatage d'un fichier au demarrage. Une heure absolue ferait
-partir la panne au mauvais moment, ou jamais.
+Le mode --programmer pose un minuteur systemd transitoire et compte en
+RELATIF. L'horloge des passerelles n'est pas fiable — pas de RTC, et
+systemd restaure l'heure depuis l'horodatage d'un fichier au demarrage.
+Une heure absolue ferait partir la panne au mauvais moment, ou jamais.
 """
 
 import argparse
@@ -185,25 +185,47 @@ def afficher_etat(chemin):
     return 0
 
 
-def programmer(minutes, device_id, chemin):
-    moi = Path(sys.argv[0]).resolve()
-    commande = f"{moi} --injecter --fichier {chemin}"
-    if device_id:
-        commande += f" --device {device_id}"
+UNITE = "injection-panne"
 
-    r = subprocess.run(
-        ["at", "now", "+", str(minutes), "minutes"],
-        input=commande + "\n", capture_output=True, text=True,
-    )
+
+def programmer(minutes, device_id, chemin, simuler):
+    """Minuteur transitoire systemd.
+
+    Pas `at` : le paquet n'est pas installe sur les passerelles, et une
+    fois eth0 en statique sans passerelle par defaut, plus rien ne
+    s'installe. systemd-run fait partie de systemd, donc il est la.
+    """
+    moi = Path(sys.argv[0]).resolve()
+    argv = [str(moi), "--injecter", "--fichier", str(chemin)]
+    if device_id:
+        argv += ["--device", device_id]
+
+    commande = [
+        "systemd-run",
+        f"--on-active={minutes}min",
+        f"--unit={UNITE}",
+        "--description=Chantier 5 — injection de panne",
+        *argv,
+    ]
+
+    if simuler:
+        print("Commande qui serait lancee :")
+        print("  " + " ".join(commande))
+        return 0
+
+    r = subprocess.run(commande, capture_output=True, text=True)
     if r.returncode != 0:
         print(f"ECHEC de la programmation : {r.stderr.strip()}", file=sys.stderr)
-        print("Le paquet `at` est-il installe ?", file=sys.stderr)
+        print(f"Un minuteur {UNITE} existe peut-etre deja :", file=sys.stderr)
+        print(f"  systemctl stop {UNITE}.timer", file=sys.stderr)
         return 1
 
     print(f"Injection programmee dans {minutes} minutes.")
-    print(f"  {commande}")
+    print("  " + " ".join(argv))
     print()
-    print("Verifier avec `atq`, annuler avec `atrm <numero>`.")
+    print(f"Verifier :  systemctl list-timers {UNITE}.timer")
+    print(f"Annuler  :  systemctl stop {UNITE}.timer")
+    print()
     print("Le decompte est relatif : il ne depend pas de l'heure de la")
     print("passerelle, qui n'est pas fiable.")
     return 0
@@ -238,7 +260,7 @@ def main():
         return 2
 
     if args.programmer is not None:
-        return programmer(args.programmer, args.device, args.fichier)
+        return programmer(args.programmer, args.device, args.fichier, args.simuler)
 
     if not args.injecter and not args.reparer:
         return afficher_etat(args.fichier)
